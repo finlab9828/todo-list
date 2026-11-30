@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>極簡待辦清單 (TODO List)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-title">
+        <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+        <h1>待辦清單</h1>
+      </div>
+      <p class="subtitle">簡潔、高效的 Flask + SQLite 任務管理</p>
+    </header>
+
+    <!-- 新增任務表單 -->
+    <section class="card form-card">
+      <form id="todo-form">
+        <div class="form-row">
+          <input 
+            type="text" 
+            id="todo-title" 
+            placeholder="今天想完成什麼任務？（必填）" 
+            required 
+            autocomplete="off"
+          />
+        </div>
+        <div class="form-row form-row-sub">
+          <input 
+            type="text" 
+            id="todo-desc" 
+            placeholder="補充說明或備註（選填）" 
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary" id="add-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            新增
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 控制列：篩選與統計 -->
+    <section class="controls-bar">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">全部 <span id="count-all" class="badge">0</span></button>
+        <button class="filter-btn" data-filter="active">進行中 <span id="count-active" class="badge">0</span></button>
+        <button class="filter-btn" data-filter="completed">已完成 <span id="count-completed" class="badge">0</span></button>
+      </div>
+      <button id="clear-completed-btn" class="btn btn-text" title="清除所有已完成的任務">清除已完成</button>
+    </section>
+
+    <!-- 待辦事項清單 -->
+    <main class="todo-list-section">
+      <ul id="todo-list" class="todo-list">
+        <!-- 動態載入項目 -->
+      </ul>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#94a3b8" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M8 12h8"></path>
+        </svg>
+        <p>目前沒有任何待辦事項</p>
+      </div>
+    </main>
+
+    <!-- 編輯彈窗 Modal -->
+    <dialog id="edit-dialog" class="modal">
+      <div class="modal-box">
+        <h3>編輯待辦事項</h3>
+        <form id="edit-form" method="dialog">
+          <input type="hidden" id="edit-id">
+          <div class="modal-field">
+            <label for="edit-title">任務標題</label>
+            <input type="text" id="edit-title" required autocomplete="off">
+          </div>
+          <div class="modal-field">
+            <label for="edit-desc">補充備註</label>
+            <textarea id="edit-desc" rows="3"></textarea>
+          </div>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="cancel-edit-btn">取消</button>
+            <button type="submit" class="btn btn-primary" id="save-edit-btn">儲存修改</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
+
